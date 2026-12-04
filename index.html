@@ -2,82 +2,130 @@
 
 <html lang="ru">
 
-<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<title>SiberiaClassical+ | Server Community</title>
+    <title>SiberiaClassical+ | Server Community</title>
 
-<meta name="description" content="SiberiaClassical+ — игровой сервер Rust.">
+    <meta name="description" content="SiberiaClassical+ — игровой сервер Rust.">
 
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
 
-<main>
+    <main>
 
-    <!-- Первый экран: приветствие -->
-    <section class="hero" id="home">
+        <!-- Первый экран: приветствие -->
+        <section class="hero" id="home">
 
-        <div class="hero-content">
+            <div class="hero-content">
 
-            <h1>SiberiaClassical+</h1>
+                <h1>SiberiaClassical+</h1>
 
-            <p class="subtitle"> Server Community</p>
+                <p class="subtitle"> Server Community</p>
 
-            <a href="#menu" class="main-button">
-                Подробнее
+                <a href="#menu" class="main-button">
+                    Подробнее
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Второй экран: плиточное меню -->
+        <section class="menu-section" id="menu">
+
+            <div class="menu-grid">
+
+                <a href="#about" class="menu-tile">
+                    <span>О проекте</span>
+                </a>
+
+                <a href="#gameplay" class="menu-tile">
+                    <span>Игровой процесс</span>
+                </a>
+
+                <a href="#plugins" class="menu-tile">
+                    <span>Плагины</span>
+                </a>
+
+                <a href="#rules" class="menu-tile">
+                    <span>Правила</span>
+                </a>
+
+                <a href="#faq" class="menu-tile">
+                    <span>FAQ</span>
+                </a>
+
+                <a href="#community" class="menu-tile">
+                    <span>Сообщество</span>
+                </a>
+
+            </div>
+
+            <a href="#home" class="home-button">
+                <span class="home-arrow">↑</span>
+                <span>На главную</span>
             </a>
+        </section>
 
-        </div>
+    </main>
 
-    </section>
+    <!-- ===== О ПРОЕКТЕ ===== -->
 
+    <section class="content-section" id="about">
 
-    <!-- Второй экран: плиточное меню -->
-    <section class="menu-section" id="menu">
+        <div class="content-container">
 
-        <div class="menu-grid">
+            <h2>О проекте</h2>
 
-            <a href="#about" class="menu-tile">
-                <span>О проекте</span>
-            </a>
+            <p class="about-description">
+                SiberiaClassical+ — это игровой проект на базе Rust,
+                созданный для комфортного и увлекательного игрового процесса.
+            </p>
 
-            <a href="#gameplay" class="menu-tile">
-                <span>Игровой процесс</span>
-            </a>
+            <p class="about-description">
+                Мы стремимся создать сбалансированную игровую среду,
+                в которой важны не только выживание и развитие,
+                но и взаимодействие между игроками.
+            </p>
 
-            <a href="#plugins" class="menu-tile">
-                <span>Плагины</span>
-            </a>
+            <div class="about-features">
 
-            <a href="#rules" class="menu-tile">
-                <span>Правила</span>
-            </a>
+                <div class="feature-card">
+                    <h3>Бесплатная игра</h3>
+                    <p>Никаких обязательных платежей.</p>
+                </div>
 
-            <a href="#faq" class="menu-tile">
-                <span>FAQ</span>
-            </a>
+                <div class="feature-card">
+                    <h3>Без доната</h3>
+                    <p>Никаких преимуществ за реальные деньги.</p>
+                </div>
 
-            <a href="#community" class="menu-tile">
-                <span>Сообщество</span>
-            </a>
+                <div class="feature-card">
+                    <h3>Комфортная игра</h3>
+                    <p>Сбалансированная игровая среда.</p>
+                </div>
+
+            </div>
+
 
         </div>
 
         <a href="#home" class="home-button">
-    <span class="home-arrow">↑</span>
-    <span>На главную</span>
-</a>
+            <span class="home-arrow">↑</span>
+            <span>На главную</span>
+        </a>
     </section>
 
-</main>
-
-
-<footer class="footer">
-    <p>© SiberiaClassical+ | 2027</p>
-</footer>
+    <footer class="footer">
+        <p>© SiberiaClassical+ | 2027</p>
+    </footer>
 
 </body>
 
