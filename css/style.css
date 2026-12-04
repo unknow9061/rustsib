@@ -17,7 +17,7 @@ body {
     background-color: #101820;
     background-image:
         linear-gradient(rgba(5, 12, 20, 0.25), rgba(5, 12, 20, 0.25)),
-        url("../images/backgrounds/winter-bg.png");
+        url("../images/backgrounds/bg1.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -47,7 +47,7 @@ body {
 
     background-image:
         linear-gradient(rgba(5, 12, 20, 0.22), rgba(5, 12, 20, 0.22)),
-        url("../images/backgrounds/winter-bg1.png");
+        url("../images/backgrounds/bg1.png");
 
     background-size: cover;
     background-position: center;
