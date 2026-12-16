@@ -1,4 +1,7 @@
-/* ===== СБРОС СТИЛЕЙ ===== */
+/* ==========================================================
+   1. БАЗОВЫЕ НАСТРОЙКИ И СБРОС СТИЛЕЙ
+   Сброс отступов, расчёт размеров, плавная прокрутка и фон сайта.
+   ========================================================== */
 
 * {
     margin: 0;
@@ -8,9 +11,11 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
+    min-width: 320px;
     font-family: Arial, sans-serif;
     color: #E8F0F5;
 
@@ -25,8 +30,16 @@ body {
     background-repeat: no-repeat;
 }
 
+/* Изображения не должны выходить за пределы своих контейнеров */
+img {
+    max-width: 100%;
+}
 
-/* ===== ПЕРВЫЙ ЭКРАН ===== */
+
+/* ==========================================================
+   2. ГЛАВНЫЙ ЭКРАН — ПРИВЕТСТВИЕ
+   Общая компоновка первого экрана и его фоновые эффекты.
+   ========================================================== */
 
 .hero {
     position: relative;
@@ -34,6 +47,7 @@ body {
     overflow: hidden;
 
     min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     align-items: center;
@@ -57,6 +71,7 @@ body {
 
 .hero-content {
     position: relative;
+    width: min(100%, 900px);
 
     display: flex;
     flex-direction: column;
@@ -64,10 +79,11 @@ body {
 }
 
 
-/* ===== НАЗВАНИЕ ПРОЕКТА ===== */
+/* --- Название проекта --- */
 
 .hero h1 {
-    font-size: clamp(42px, 6vw, 82px);
+    font-size: clamp(36px, 6vw, 82px);
+    overflow-wrap: anywhere;
     font-weight: 700;
     line-height: 1;
 
@@ -77,13 +93,13 @@ body {
 }
 
 
-/* ===== SERVER COMMUNITY ===== */
+/* --- Подзаголовок под названием --- */
 
 .subtitle {
     align-self: flex-end;
     margin-top: 2px;
 
-    font-size: 26px;
+    font-size: clamp(14px, 2.2vw, 26px);
     font-style: italic;
     letter-spacing: 4px;
 
@@ -93,13 +109,14 @@ body {
 }
 
 
-/* ===== ГЛАВНАЯ КНОПКА ===== */
+/* --- Главная кнопка перехода к меню --- */
 
 .main-button {
     display: inline-block;
 
-    margin-top: 150px;
-    padding: 30px 170px;
+    margin-top: clamp(60px, 12vh, 150px);
+    padding: 24px clamp(28px, 9vw, 110px);
+    max-width: 100%;
 
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 50px;
@@ -125,32 +142,47 @@ body {
 }
 
 
-/* ===== ВТОРОЙ ЭКРАН — МЕНЮ ===== */
+/* Видимый фокус при навигации с клавиатуры */
+.main-button:focus-visible,
+.menu-tile:focus-visible,
+.home-button:focus-visible,
+.plugin-tile:focus-visible,
+.plugin-back:focus-visible {
+    outline: 2px solid rgba(220, 240, 255, 0.95);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   3. ГЛАВНОЕ МЕНЮ
+   Сетка плиток, внешний вид карточек и подвал сайта.
+   ========================================================== */
 
 .menu-section {
     min-height: 100vh;
-position: relative;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 80px 20px;
+    padding: clamp(70px, 9vh, 110px) 20px;
+    scroll-margin-top: 20px;
 }
 
 .menu-grid {
-    width: 100%;
-    max-width: 1150px;
+    width: min(100%, 1150px);
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 25px);
 }
 
 
-/* ===== ПЛИТКИ МЕНЮ ===== */
+/* --- Внешний вид плиток меню --- */
 
 .menu-tile {
-    min-height: 210px;
+    min-height: clamp(150px, 18vw, 210px);
+    min-width: 0;
 
     display: flex;
     align-items: center;
@@ -170,10 +202,12 @@ position: relative;
     text-decoration: none;
     text-align: center;
 
-    font-size: 20px;
+    font-size: clamp(16px, 1.7vw, 20px);
     font-weight: 600;
 
     transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
         background 0.3s ease,
         border-color 0.3s ease,
         transform 0.3s ease;
@@ -187,7 +221,7 @@ position: relative;
 }
 
 
-/* ===== ПОДВАЛ ===== */
+/* --- Нижняя часть сайта --- */
 
 .footer {
     padding: 25px 20px;
@@ -204,7 +238,12 @@ position: relative;
 }
 
 
-/* ===== ПЛАНШЕТЫ ===== */
+/* ==========================================================
+   4. АДАПТАЦИЯ ГЛАВНОГО ЭКРАНА И МЕНЮ
+   Правила для планшетов и небольших экранов.
+   ========================================================== */
+
+/* --- Планшеты --- */
 
 @media (max-width: 768px) {
 
@@ -213,30 +252,34 @@ position: relative;
     }
 
     .menu-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .menu-tile {
-        min-height: 140px;
+        min-height: 150px;
     }
 
     .hero h1 {
-        font-size: clamp(36px, 8vw, 60px);
+        font-size: clamp(34px, 8vw, 60px);
     }
 
     .main-button {
-        padding: 25px 70px;
-        margin-top: 110px;
+        padding: 22px clamp(28px, 8vw, 70px);
     }
 }
 
 
-/* ===== ТЕЛЕФОНЫ ===== */
+/* --- Телефоны --- */
 
 @media (max-width: 480px) {
 
     .menu-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .menu-section {
+        padding: 75px 16px;
     }
 
     .menu-tile {
@@ -244,27 +287,41 @@ position: relative;
     }
 
     .subtitle {
-        font-size: 13px;
-        letter-spacing: 3px;
+        font-size: clamp(12px, 3.5vw, 15px);
+        letter-spacing: clamp(1px, 0.7vw, 3px);
     }
 
     .main-button {
-        width: 100%;
-        max-width: 320px;
-
-        padding: 22px 15px;
-        margin-top: 90px;
-
-        font-size: 17px;
+        width: min(100%, 320px);
+        padding: 20px 16px;
+        margin-top: clamp(48px, 10vh, 90px);
+        font-size: 16px;
     }
 }
 
-/* ===== КНОПКА «НА ГЛАВНУЮ» ===== */
+/* --- Низкие экраны и телефоны в горизонтальном положении --- */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero {
+        min-height: 100vh;
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .main-button {
+        margin-top: 32px;
+    }
+}
+
+
+/* ==========================================================
+   5. КНОПКА ВОЗВРАТА В МЕНЮ
+   Положение, оформление и мобильный размер кнопки.
+   ========================================================== */
 
 .home-button {
     position: absolute;
-    right: 30px;
-    bottom: 30px;
+    right: max(20px, env(safe-area-inset-right));
+    top: max(20px, env(safe-area-inset-top));
     z-index: 100;
 
     display: flex;
@@ -306,55 +363,56 @@ position: relative;
 }
 
 
-/* ===== КНОПКА «НА ГЛАВНУЮ» МОБИЛЬНАЯ ВЕРСИЯ ===== */
+/* --- Положение и размер кнопки на телефонах --- */
 
 @media (max-width: 480px) {
     .home-button {
-        right: 15px;
-        bottom: 15px;
+        right: max(12px, env(safe-area-inset-right));
+        top: max(12px, env(safe-area-inset-top));
 
         padding: 12px 16px;
         font-size: 13px;
     }
 }
 
-/* ===== ЭФФЕКТ ФОКУСА ПРИ НАВЕДЕНИИ ===== */
-
-.menu-grid:hover .menu-tile:not(:hover) {
-    filter: blur(1px);
-    opacity: 0.9;
-    transform: scale(0.97);
-}
+/* --- Эффекты меню только для устройств с точным наведением --- */
 
 .menu-tile {
     position: relative;
-    transition: 
-        filter 0.3s ease,
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        background 0.3s ease,
-        border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .menu-grid:hover .menu-tile:not(:hover) {
+        filter: blur(1px);
+        opacity: 0.9;
+        transform: scale(0.97);
+    }
 }
 
 
-/* ===== ОБЩИЕ СТИЛИ КОНТЕНТНЫХ РАЗДЕЛОВ ===== */
+/* ==========================================================
+   6. ОБЩАЯ ОСНОВА ВНУТРЕННИХ РАЗДЕЛОВ
+   Контейнеры, стеклянные панели, общие заголовки и описания.
+   ========================================================== */
 
 .content-section {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 100px 30px;
+    padding: clamp(90px, 10vh, 120px) clamp(16px, 3vw, 30px);
+    scroll-margin-top: 20px;
 }
 
 .content-container {
-    width: 100%;
-    max-width: 1100px;
+    width: min(100%, 1100px);
+    min-width: 0;
 
-    padding: 60px 65px;
+    padding: clamp(30px, 5vw, 60px) clamp(22px, 5.5vw, 65px);
 
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 25px;
@@ -366,11 +424,12 @@ position: relative;
 }
 
 
-/* ===== ЗАГОЛОВОК И ОПИСАНИЕ ===== */
+/* --- Заголовок раздела, подпись и вводный текст --- */
 
 .section-heading {
     max-width: 100%;
-    margin-bottom: 55px;
+    min-width: 0;
+    margin-bottom: clamp(32px, 5vw, 55px);
 }
 
 .section-label {
@@ -397,12 +456,16 @@ position: relative;
     max-width: 100%;
 
     color: rgba(255, 255, 255, 0.78);
-    font-size: 18px;
+    font-size: clamp(15px, 1.5vw, 18px);
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 
-/* ===== ОСОБЕННОСТИ ПРОЕКТА ===== */
+/* ==========================================================
+   7. РАЗДЕЛ «О ПРОЕКТЕ»
+   Список принципов и особенностей проекта.
+   ========================================================== */
 
 .about-principles {
     display: flex;
@@ -411,7 +474,7 @@ position: relative;
 
 .principle {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 90px minmax(0, 1fr);
     align-items: center;
     gap: 25px;
 
@@ -442,9 +505,13 @@ position: relative;
 }
 
 
-/* ===== ОСОБЕННОСТИ ПРОЕКТА АДАПТАЦИЯ ===== */
+/* --- Адаптация раздела «О проекте» --- */
 
 @media (max-width: 768px) {
+
+    .content-section {
+        align-items: flex-start;
+    }
 
     .content-container {
         padding: 40px 35px;
@@ -467,11 +534,12 @@ position: relative;
 @media (max-width: 480px) {
 
     .content-section {
-        padding: 60px 15px;
+        padding: 76px 12px 42px;
     }
 
     .content-container {
-        padding: 30px 22px;
+        width: 100%;
+        padding: 28px 18px;
         border-radius: 18px;
     }
 
@@ -499,7 +567,10 @@ position: relative;
 }
 
 
-/* ===== ДЛЯ НОВЫХ ИГРОКОВ ===== */
+/* ==========================================================
+   8. РАЗДЕЛ «НАЧАТЬ ИГРАТЬ»
+   Инструкции, изображения, предупреждения, подсказки и игровые команды.
+   ========================================================== */
 
 .guide-container {
     max-width: 1100px;
@@ -510,11 +581,11 @@ position: relative;
     flex-direction: column;
 }
 
-/* СТРУКТУРА БЛОКОВ */
+/* --- Расположение текстовой и визуальной частей инструкции --- */
 
 .guide-item {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "text visual";
     align-items: center;
     gap: 55px;
@@ -537,7 +608,7 @@ position: relative;
     min-width: 0;
 }
 
-/* НОМЕР И ЗАГОЛОВОК */
+/* --- Номер и заголовок шага --- */
 
 .guide-title {
     display: flex;
@@ -569,10 +640,11 @@ position: relative;
     line-height: 1.8;
 }
 
-/* ИЗОБРАЖЕНИЯ */
+/* --- Изображения в инструкциях --- */
 
 .guide-visual {
     width: 100%;
+    min-width: 0;
     overflow: hidden;
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 16px;
@@ -586,7 +658,7 @@ position: relative;
     object-fit: cover;
 }
 
-/* ПОШАГОВАЯ ИНСТРУКЦИЯ */
+/* --- Нумерованные шаги --- */
 
 .guide-steps {
     display: flex;
@@ -607,7 +679,7 @@ position: relative;
     color: rgba(190,215,235,.65);
 }
 
-/* ПРЕДУПРЕЖДЕНИЕ */
+/* --- Блок предупреждения --- */
 
 .guide-warning {
     margin-top: 25px;
@@ -631,7 +703,7 @@ position: relative;
     font-size: 14px;
 }
 
-/* ИНФОРМАЦИОННАЯ ПОДСКАЗКА */
+/* --- Блок информационной подсказки --- */
 
 .guide-tip {
     margin-top: 25px;
@@ -656,7 +728,7 @@ position: relative;
     line-height: 1.6;
 }
 
-/* ПАНЕЛЬ КОМАНД */
+/* --- Список игровых команд --- */
 
 .guide-commands {
     overflow: hidden;
@@ -692,7 +764,7 @@ position: relative;
     line-height: 1.5;
 }
 
-/* АДАПТАЦИЯ */
+/* --- Адаптация инструкций для планшетов и телефонов --- */
 
 @media (max-width: 768px) {
     .guide-item {
@@ -740,29 +812,34 @@ position: relative;
     }
 
     .command-row code {
-        font-size: 15px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
     }
 
     .command-row span {
         font-size: 13px;
+        overflow-wrap: anywhere;
     }
 }
 
 
 
-/* ===== ПЛАГИНЫ ===== */
+/* ==========================================================
+   9. РАЗДЕЛ «ПЛАГИНЫ» / ИГРОВЫЕ МЕХАНИКИ
+   Каталог карточек, подробные описания, изображения и команды.
+   ========================================================== */
 
 .plugins-container {
     max-width: 1100px;
 }
 
 
-/* КАТАЛОГ */
+/* --- Сетка каталога игровых механик --- */
 
 .plugin-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 20px);
     margin-bottom: 90px;
 }
 
@@ -783,7 +860,7 @@ position: relative;
     transition: border-color .3s ease, transform .3s ease;
 }
 
-/* Изображение */
+/* --- Фоновое изображение карточки --- */
 
 .plugin-tile img {
     position: absolute;
@@ -800,7 +877,7 @@ position: relative;
     transition: filter .4s ease, transform .5s ease;
 }
 
-/* Затемнение */
+/* --- Градиентное затемнение изображения --- */
 
 .plugin-tile::after {
     content: "";
@@ -815,7 +892,7 @@ position: relative;
     );
 }
 
-/* Название */
+/* --- Название механики на карточке --- */
 
 .plugin-tile span {
     position: relative;
@@ -823,14 +900,15 @@ position: relative;
 
     padding: 22px;
     color: #fff;
-    font-size: 19px;
+    font-size: clamp(16px, 1.6vw, 19px);
     font-weight: 600;
     line-height: 1.3;
+    overflow-wrap: anywhere;
 
     text-shadow: 0 2px 10px rgba(0,0,0,.7);
 }
 
-/* Наведение */
+/* --- Эффект наведения на карточку --- */
 
 .plugin-tile:hover {
     border-color: rgba(255,255,255,.4);
@@ -843,11 +921,11 @@ position: relative;
 }
 
 
-/* ПОДРОБНЫЕ ОПИСАНИЯ */
+/* --- Большие блоки с описанием каждой механики --- */
 
 .plugin-detail {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
         "text visual"
         "back back";
@@ -858,7 +936,7 @@ position: relative;
     padding: 55px 0;
     border-top: 1px solid rgba(255,255,255,.15);
 
-    scroll-margin-top: 40px;
+    scroll-margin-top: 24px;
 }
 
 .plugin-detail.reverse {
@@ -918,11 +996,11 @@ position: relative;
 }
 
 
-/* КОМАНДЫ */
+/* --- Командный блок внутри описания механики --- */
 
 .plugin-commands {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: minmax(70px, 90px) minmax(0, 1fr);
     align-items: center;
     gap: 15px;
 
@@ -946,7 +1024,7 @@ position: relative;
 }
 
 
-/* ВОЗВРАТ К КАТАЛОГУ */
+/* --- Ссылка возврата к каталогу --- */
 
 .plugin-back {
     grid-area: back;
@@ -1016,5 +1094,68 @@ position: relative;
 
     .plugin-detail p {
         font-size: 14px;
+    }
+}
+
+/* ==========================================================
+   10. ОБЩАЯ АДАПТАЦИЯ И ДОСТУПНОСТЬ
+   Защита от переполнения, сенсорные экраны и уменьшение анимации.
+   ========================================================== */
+
+/* Длинные слова, команды и ссылки не расширяют страницу */
+.content-container,
+.guide-item,
+.plugin-detail,
+.principle-content,
+.plugin-commands,
+.command-row {
+    min-width: 0;
+}
+
+.content-container h2,
+.content-container h3,
+.content-container p,
+.content-container li,
+.content-container code {
+    overflow-wrap: anywhere;
+}
+
+/* На узких телефонах уменьшаем боковые отступы и плотность сеток */
+@media (max-width: 360px) {
+    .content-section {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .content-container {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .principle {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .command-row,
+    .plugin-commands {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+/* Убираем необязательные движения, если это указано в настройках ОС */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
