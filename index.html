@@ -73,8 +73,7 @@
                     <span class="section-label">SIBERIACLASSICAL+ / PLAY NOW</span>
                     <h2>Начни играть</h2>
                     <p class="about-intro">
-
-                        В браузере серверов Rust найди <span class="project-name">SiberiaClassical+</span>
+                        В браузере серверов Rust найди <span class="project-name">Siberia Classical+</span>
                         и добавь его в список избранных. <br>Подключайся к серверу и начинай своё приключение!
                     </p>
                 </div>
@@ -108,8 +107,9 @@
                         <li class="server-search-item">
                             <span class="server-search-number">04</span>
                             <div class="server-search-copy">
-                                <h3>Выбери SiberiaClassical+</h3>
-                                <p>В результатах поиска найди <span class="project-name">SiberiaClassical+</span> Обязательно добавь его в список
+                                <h3>Выбери Siberia Classical+</h3>
+                                <p>В результатах поиска найди <span class="project-name">Siberia Classical+</span>
+                                    Обязательно добавь его в список
                                     избранных и подключайся!.</p>
                             </div>
                         </li>
@@ -467,14 +467,12 @@
                         <span class="faq-number">01</span>
                         <div class="faq-content">
                             <h3>Когда происходит вайп и сбрасываются ли чертежи?</h3>
-                            <p>Карта сервера обновляется каждые две недели. Точная дата ближайшего вайпа публикуется в игре.</p>
+                            <p>Глобальный вайп проходит в первый четверг каждого месяца — в этот день полностью
+                                очищается карта и сбрасываются все изученные чертежи.</p>
                             <div class="faq-highlight">
-                                <span class="faq-highlight-label">БЫСТРЫЙ ОТВЕТ</span>
-                                <p>Узнать информацию о вайпе можно командами <code>/wipe</code> и <code>/info</code>.</p>
-                            </div>
-                            <div class="guide-warning">
-                                <span class="warning-label">ДОПОЛНИТЕЛЬНО</span>
-                                <p>Информация о сбросе чертежей (BP wipe) будет уточнена.</p>
+                                <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
+                                <p>В планах перейти на формат вайпов раз в две недели — каждый такой цикл будет
+                                    завершаться глобальным вайпом.</p>
                             </div>
                         </div>
                     </article>
@@ -483,23 +481,11 @@
                         <span class="faq-number">02</span>
                         <div class="faq-content">
                             <h3>Какой максимальный размер команды? Разрешены ли альянсы?</h3>
-                            <p>Информация о лимите команды и правилах альянсов уточняется. Актуальные условия будут добавлены в этот раздел.</p>
+                            <p>Ограничений на размер команды и создание альянсов нет — всё работает так же, как в
+                                оригинальном Rust.</p>
                             <div class="faq-highlight">
-                                <span class="faq-highlight-label">ИНФОРМАЦИЯ</span>
-                                <p>Этот ответ пока является заглушкой и будет дополнен.</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="faq-item">
-                        <span class="faq-number">03</span>
-                        <div class="faq-content">
-                            <h3>Чем сервер отличается от классического Rust?</h3>
-                            <p>В основе лежит привычный Rust, дополненный дополнительными механиками и плагинами.</p>
-                            <div class="faq-commands">
-                                <div class="faq-highlight"><span class="faq-highlight-label">ИГРОВЫЕ ВОЗМОЖНОСТИ</span><p>Увеличенные стаки и расширенное хранение предметов.</p></div>
-                                <div class="faq-highlight"><span class="faq-highlight-label">ЗАЩИТА</span><p>Система защиты построек после выхода игрока из игры.</p></div>
-                                <div class="faq-highlight"><span class="faq-highlight-label">ИССЛЕДОВАНИЕ МИРА</span><p>Подземные помещения и механики, связанные с зомби. Орды зомби временно отключены на доработку.</p></div>
+                                <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
+                                <p>В будущем мы не планируем вводить лимиты или менять эти правила.</p>
                             </div>
                         </div>
                     </article>
@@ -507,43 +493,86 @@
                     <article class="faq-item">
                         <span class="faq-number">04</span>
                         <div class="faq-content">
-                            <h3>Почему на монументах опасно?</h3>
-                            <p>На некоторых монументах (RT) встречаются враждебные NPC и зомби. Для неподготовленного игрока такая вылазка может закончиться потерей снаряжения.</p>
-                            <div class="guide-warning">
-                                <span class="warning-label">ВНИМАНИЕ</span>
-                                <p>Не отправляйся на незнакомый монумент без оружия и подходящего снаряжения. Сначала оцени обстановку.</p>
+                            <h3>Почему на монументах так сложно лутаться?</h3>
+                            <p>На некоторых монументах (РТ) встречаются враждебные NPC и зомби. Для неподготовленного
+                                игрока такая вылазка может закончиться смертью и потерей лута.</p>
+                            <div class="faq-highlight"><span class="faq-highlight-label">РЕКОМЕНДАЦИЯ</span>
+                                <p>Используй команду <code>/kit</code>, чтобы забрать доступный набор — полученное
+                                    снаряжение поможет выжить и отбиться от зомби на РТ.</p>
                             </div>
                         </div>
-                    </article>
-
-                    <article class="faq-item">
-                        <span class="faq-number">05</span>
-                        <div class="faq-content">
-                            <h3>Как защитить базу перед выходом из игры?</h3>
-                            <p>На сервере предусмотрена защита построек от оффлайн-рейдов. Для её работы необходимо пополнять баланс защиты скрапом в шкафу с инструментами.</p>
-                            <div class="guide-tip">
-                                <span class="tip-label">КАК ИСПОЛЬЗОВАТЬ</span>
-                                <p>Защита активируется автоматически через 2 минуты после выхода из игры. Стоимость содержания зависит от размеров базы.</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="faq-item">
-                        <span class="faq-number">06</span>
-                        <div class="faq-content">
-                            <h3>Как подключиться к серверу и куда обратиться за помощью?</h3>
-                            <p>Открой Rust, перейди в браузер серверов, выбери вкладку «Сообщество» и найди проект по названию <code>Siberia</code>.</p>
-                            <div class="faq-highlight">
-                                <span class="faq-highlight-label">ПОЛЕЗНЫЕ КОМАНДЫ</span>
-                                <p><code>/pop</code> — узнать текущий онлайн; <code>/info</code> — информация о сервере; <code>/report</code> — отправить сообщение администрации.</p>
-                            </div>
-                            <div class="guide-tip">
-                                <span class="tip-label">ПОДДЕРЖКА</span>
-                                <p>IP-адрес и порт будут добавлены после уточнения. По вопросам также можно обратиться через группу ВКонтакте.</p>
-                            </div>
-                        </div>
-                    </article>
                 </div>
+                </article>
+
+                <article class="faq-item">
+                    <span class="faq-number">05</span>
+                    <div class="faq-content">
+                        <h3>Как защитить базу перед выходом из игры?</h3>
+                        <p>На сервере работает защита от оффлайн-рейдов. Просто пополни баланс защиты скрапом в меню
+                            шкафа с инструментами — она активируется автоматически после твоего выхода.</p>
+                        <div class="guide-tip">
+                            <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
+                            <p>Подробнее об условиях и таймере активации можно узнать в разделе: «Плагины — Защита
+                                построек».</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <span class="faq-number">06</span>
+                    <div class="faq-content">
+                        <h3>Как подключиться к серверу?</h3>
+                        <p>Открой Rust, перейди в список серверов, выбери вкладку «Сообщество» и найди проект по
+                            названию <code>SiberiaClassical+</code>.</p>
+                        <div class="guide-tip">
+                            <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
+                            <p>Подробную инструкцию по подключению можно посмотреть в разделе: «Начни играть».</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="faq-item">
+                    <span class="faq-number">03</span>
+                    <div class="faq-content">
+                        <h3>Чем сервер отличается от классического Rust?</h3>
+                        <p>В основе лежит привычный ванильный геймплей, дополненный полезными механиками для более
+                            комфортной игры и защиты прогресса. Вот основные из них:</p>
+                        <div class="faq-commands">
+                            <div class="faq-highlight"><span class="faq-highlight-label">УВЕЛИЧЕННЫЕ СТАКИ</span>
+                                <p>Расширенный размер стаков в инвентаре и ящиках — можно хранить больше ресурсов в
+                                    одном слоте и экономить место на базе..
+                                </p>
+                            </div>
+                            <div class="faq-highlight"><span class="faq-highlight-label">ЗАЩИТА ОТ
+                                    ОФФЛАЙН-РЕЙДОВ</span>
+                                <p>Система защиты построек за скрап через шкаф, которая включается после твоего
+                                    выхода из игры. Поможет сохранить базу как новичкам, так и опытным игрокам.</p>
+                            </div>
+                            <div class="faq-highlight"><span class="faq-highlight-label">ИГРОВЫЕ НАБОРЫ
+                                    (КИТЫ)</span>
+                                <p>Стартовые и регулярные наборы, которые помогут быстрее освоиться после вайпа,
+                                    отбиться от зомби и скрасить выживание.</p>
+                            </div>
+                            <div class="faq-highlight"><span class="faq-highlight-label">ПОДЗЕМНЫЕ БУНКЕРЫ</span>
+                                Возможность построить скрытый подвал прямо под своей базой за скрап — дополнительное
+                                место для лута, печей и крафта.</p>
+                            </div>
+                            <div class="faq-highlight"><span class="faq-highlight-label">ПОЛЕЗНЫЕ КОМАНДЫ</span>
+                                <p>С помощью команды <code>/info</code> в чате можно в любой момент открыть список
+                                    всех доступных команд.</p>
+                            </div>
+                            <div class="faq-highlight"><span class="faq-highlight-label">ОБРАТНАЯ СВЯЗЬ</span>
+                                <p>Сообщить о баге, проблеме или нарушителе можно прямо из игры командой
+                                    <code>/report текст</code> или через нашу группу ВКонтакте.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
+
+            </div>
             </div>
             <a href="#menu" class="home-button"><span>В меню</span></a>
         </section>
@@ -557,12 +586,50 @@
                     <p class="about-intro">Основные принципы поведения на сервере и в игровом сообществе.</p>
                 </div>
                 <div class="about-principles">
-                    <article class="principle"><span class="principle-number">01</span><div class="principle-content"><h3>Общие положения</h3><p>Играя на сервере, игрок соглашается соблюдать правила и указания администрации, связанные с поддержанием порядка.</p></div></article>
-                    <article class="principle"><span class="principle-number">02</span><div class="principle-content"><h3>Уважительное общение</h3><p>Относись к другим игрокам уважительно. Запрещены оскорбления, травля, угрозы и провокации конфликтов.</p></div></article>
-                    <article class="principle"><span class="principle-number">03</span><div class="principle-content"><h3>Честная игра</h3><p>Запрещено использовать читы, сторонние программы и другие нечестные способы получения преимущества.</p></div></article>
-                    <article class="principle"><span class="principle-number">04</span><div class="principle-content"><h3>Уязвимости и ошибки</h3><p>Запрещено намеренно использовать игровые ошибки и уязвимости для получения преимущества. Обнаруженные проблемы следует сообщать администрации.</p></div></article>
-                    <article class="principle"><span class="principle-number">05</span><div class="principle-content"><h3>Недопустимый контент</h3><p>Запрещены расизм, дискриминация, разжигание ненависти, угрозы и призывы к противоправным действиям.</p></div></article>
-                    <article class="principle"><span class="principle-number">06</span><div class="principle-content"><h3>Наказания</h3><p>В зависимости от тяжести нарушения, обстоятельств и истории игрока администрация может применить предупреждение, мут, кик, временный или перманентный бан. Наказания не обязательно применяются по порядку. За особо тяжёлые нарушения возможен перманентный бан без предварительных предупреждений.</p></div></article>
+                    <article class="principle"><span class="principle-number">01</span>
+                        <div class="principle-content">
+                            <h3>Общие положения</h3>
+                            <p>Играя на сервере, игрок соглашается соблюдать правила и указания администрации, связанные
+                                с поддержанием порядка.</p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">02</span>
+                        <div class="principle-content">
+                            <h3>Уважительное общение</h3>
+                            <p>Относись к другим игрокам уважительно. Запрещены оскорбления, травля, угрозы и провокации
+                                конфликтов.</p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">03</span>
+                        <div class="principle-content">
+                            <h3>Честная игра</h3>
+                            <p>Запрещено использовать читы, сторонние программы и другие нечестные способы получения
+                                преимущества.</p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">04</span>
+                        <div class="principle-content">
+                            <h3>Уязвимости и ошибки</h3>
+                            <p>Запрещено намеренно использовать игровые ошибки и уязвимости для получения преимущества.
+                                Обнаруженные проблемы следует сообщать администрации.</p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">05</span>
+                        <div class="principle-content">
+                            <h3>Недопустимый контент</h3>
+                            <p>Запрещены расизм, дискриминация, разжигание ненависти, угрозы и призывы к противоправным
+                                действиям.</p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">06</span>
+                        <div class="principle-content">
+                            <h3>Наказания</h3>
+                            <p>В зависимости от тяжести нарушения, обстоятельств и истории игрока администрация может
+                                применить предупреждение, мут, кик, временный или перманентный бан. Наказания не
+                                обязательно применяются по порядку. За особо тяжёлые нарушения возможен перманентный бан
+                                без предварительных предупреждений.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
             <a href="#menu" class="home-button"><span>В меню</span></a>
@@ -577,9 +644,30 @@
                     <p class="about-intro">Сообщи о проблеме, задай вопрос или помоги проекту развиваться.</p>
                 </div>
                 <div class="about-principles">
-                    <article class="principle"><span class="principle-number">01</span><div class="principle-content"><h3>Игровой чат</h3><p>Чтобы отправить сообщение администрации, используй команду:</p><p><code>/report текст сообщения админу</code></p><p>Например: <code>/report Не работает команда /kit</code></p></div></article>
-                    <article class="principle"><span class="principle-number">02</span><div class="principle-content"><h3>ВКонтакте</h3><p>Новости проекта и связь с сообществом:</p><p><a href="https://vk.ru/rustsibru" target="_blank" rel="noopener noreferrer">vk.ru/rustsibru</a></p></div></article>
-                    <article class="principle"><span class="principle-number">03</span><div class="principle-content"><h3>Поддержка проекта</h3><p>Проект бесплатный, пожертвования добровольны и не дают игровых преимуществ. Поддержка помогает развитию проекта и оплате работы сервера.</p><p>Реквизиты: <code>00000000000000000000</code></p></div></article>
+                    <article class="principle"><span class="principle-number">01</span>
+                        <div class="principle-content">
+                            <h3>Игровой чат</h3>
+                            <p>Чтобы отправить сообщение администрации, используй команду:</p>
+                            <p><code>/report текст сообщения админу</code></p>
+                            <p>Например: <code>/report Не работает команда /kit</code></p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">02</span>
+                        <div class="principle-content">
+                            <h3>ВКонтакте</h3>
+                            <p>Новости проекта и связь с сообществом:</p>
+                            <p><a href="https://vk.ru/rustsibru" target="_blank"
+                                    rel="noopener noreferrer">vk.ru/rustsibru</a></p>
+                        </div>
+                    </article>
+                    <article class="principle"><span class="principle-number">03</span>
+                        <div class="principle-content">
+                            <h3>Поддержка проекта</h3>
+                            <p>Проект бесплатный, пожертвования добровольны и не дают игровых преимуществ. Поддержка
+                                помогает развитию проекта и оплате работы сервера.</p>
+                            <p>Реквизиты: <code>00000000000000000000</code></p>
+                        </div>
+                    </article>
                 </div>
             </div>
             <a href="#menu" class="home-button"><span>В меню</span></a>
@@ -658,7 +746,7 @@
                         <div class="principle-content">
                             <h3>Регулярные вайпы</h3>
                             <p>
-                                Обновление карты каждые две недели. Новый цикл —
+                                Обновление карты каждый первый четверг месяца. Новый цикл —
                                 новые возможности, стратегии и начало собственной истории.
                             </p>
                         </div>
