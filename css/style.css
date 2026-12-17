@@ -330,10 +330,10 @@ img {
 
     padding: 13px 20px;
 
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(120, 190, 225, 0.28);
     border-radius: 30px;
 
-    background: rgba(16, 24, 32, 0.45);
+    background: rgba(80, 145, 180, 0.18);
 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -948,6 +948,14 @@ img {
 .plugin-description {
     grid-area: text;
     min-width: 0;
+    align-self: start;
+    text-align: left;
+}
+
+.plugin-description h3,
+.plugin-description p,
+.plugin-description li {
+    text-align: left;
 }
 
 .plugin-index {
@@ -1048,30 +1056,11 @@ img {
     transition: border-color .25s ease, background .25s ease, transform .25s ease, color .25s ease;
 }
 
-.plugin-catalog-link::before {
-    content: "←";
-    display: inline-grid;
-    place-items: center;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background: rgba(190, 215, 235, .12);
-    color: #dceaf5;
-    font-size: 15px;
-    line-height: 1;
-    transition: transform .25s ease, background .25s ease;
-}
-
 .plugin-catalog-link:hover {
     border-color: rgba(190, 215, 235, .42);
     background: linear-gradient(135deg, rgba(125, 164, 194, .22), rgba(255,255,255,.07));
     color: #fff;
     transform: translateY(-2px);
-}
-
-.plugin-catalog-link:hover::before {
-    transform: translateX(-3px);
-    background: rgba(190, 215, 235, .2);
 }
 
 .plugin-catalog-link:focus-visible {
@@ -1351,50 +1340,13 @@ img {
 }
 
 /* CSS-only увеличение изображения через :target, без JavaScript. */
-.image-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(16px, 4vw, 48px);
-    background: rgba(0, 0, 0, 0.92);
-    cursor: zoom-out;
-}
-
-.image-lightbox:target {
-    display: flex;
-}
-
-.image-lightbox img {
-    display: block;
-    max-width: 100%;
-    max-height: 90vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-}
-
-.image-lightbox-close {
-    position: absolute;
-    top: 14px;
-    right: 24px;
-    color: #fff;
-    font-size: 42px;
-    line-height: 1;
-}
-
 /* ==========================================================
    12. FAQ — ВОПРОСЫ И КОРОТКИЕ ОТВЕТЫ
    ========================================================== */
 
 .faq-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     margin-top: 42px;
 }
@@ -1531,4 +1483,52 @@ img {
         transform: translateY(-3px);
         border-color: rgba(255, 255, 255, 0.20);
     }
+}
+
+
+/* ==========================================================
+   13. ДОПОЛНИТЕЛЬНЫЕ РАЗДЕЛЫ И ЕДИНОЕ ОФОРМЛЕНИЕ
+   ========================================================== */
+
+.project-name {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(102, 203, 250, 0.82);
+    color: #fff;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.footer-support-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: rgba(190, 225, 245, 0.85);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer-support-link:hover { color: #fff; }
+
+#rules .principle,
+#community .principle {
+    border-color: rgba(255,255,255,.12);
+}
+
+#community .principle a {
+    color: #9bdcff;
+    text-decoration: none;
+}
+
+#community .principle a:hover { text-decoration: underline; }
+
+#community code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 3px 7px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 5px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    overflow-wrap: anywhere;
 }
