@@ -865,7 +865,7 @@ img {
 .plugin-card img {
     position: absolute;
     inset: 0;
-    z-index: -2;
+    z-index: 0;
 
     width: 100%;
     height: 100%;
@@ -883,7 +883,7 @@ img {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 1;
 
     background: linear-gradient(
         to top,
@@ -896,7 +896,7 @@ img {
 
 .plugin-card span {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     padding: 22px;
     color: #fff;
@@ -1029,16 +1029,54 @@ img {
 .plugin-catalog-link {
     grid-area: back;
     justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding: 0 18px;
 
-    color: rgba(190,215,235,.65);
+    border: 1px solid rgba(190, 215, 235, .2);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(125, 164, 194, .13), rgba(255,255,255,.035));
+    color: rgba(225, 238, 248, .86);
     font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
     text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
 
-    transition: color .3s ease;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease, color .25s ease;
+}
+
+.plugin-catalog-link::before {
+    content: "←";
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(190, 215, 235, .12);
+    color: #dceaf5;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform .25s ease, background .25s ease;
 }
 
 .plugin-catalog-link:hover {
+    border-color: rgba(190, 215, 235, .42);
+    background: linear-gradient(135deg, rgba(125, 164, 194, .22), rgba(255,255,255,.07));
     color: #fff;
+    transform: translateY(-2px);
+}
+
+.plugin-catalog-link:hover::before {
+    transform: translateX(-3px);
+    background: rgba(190, 215, 235, .2);
+}
+
+.plugin-catalog-link:focus-visible {
+    outline: 2px solid rgba(190, 215, 235, .8);
+    outline-offset: 4px;
 }
 
 
