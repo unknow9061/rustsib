@@ -146,8 +146,8 @@ img {
 .main-button:focus-visible,
 .menu-tile:focus-visible,
 .home-button:focus-visible,
-.plugin-tile:focus-visible,
-.plugin-back:focus-visible {
+.plugin-card:focus-visible,
+.plugin-catalog-link:focus-visible {
     outline: 2px solid rgba(220, 240, 255, 0.95);
     outline-offset: 4px;
 }
@@ -825,7 +825,7 @@ img {
 
 
 /* ==========================================================
-   9. РАЗДЕЛ «ПЛАГИНЫ» / ИГРОВЫЕ МЕХАНИКИ
+   9. РАЗДЕЛ «ПЛАГИНЫ»
    Каталог карточек, подробные описания, изображения и команды.
    ========================================================== */
 
@@ -834,16 +834,16 @@ img {
 }
 
 
-/* --- Сетка каталога игровых механик --- */
+/* --- Сетка каталога плагинов --- */
 
-.plugin-grid {
+.plugins-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(12px, 1.8vw, 20px);
     margin-bottom: 90px;
 }
 
-.plugin-tile {
+.plugin-card {
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -862,7 +862,7 @@ img {
 
 /* --- Фоновое изображение карточки --- */
 
-.plugin-tile img {
+.plugin-card img {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -879,7 +879,7 @@ img {
 
 /* --- Градиентное затемнение изображения --- */
 
-.plugin-tile::after {
+.plugin-card::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -892,9 +892,9 @@ img {
     );
 }
 
-/* --- Название механики на карточке --- */
+/* --- Название плагина на карточке --- */
 
-.plugin-tile span {
+.plugin-card span {
     position: relative;
     z-index: 1;
 
@@ -910,18 +910,18 @@ img {
 
 /* --- Эффект наведения на карточку --- */
 
-.plugin-tile:hover {
+.plugin-card:hover {
     border-color: rgba(255,255,255,.4);
     transform: translateY(-3px);
 }
 
-.plugin-tile:hover img {
+.plugin-card:hover img {
     filter: blur(0) brightness(.85);
     transform: scale(1.1);
 }
 
 
-/* --- Большие блоки с описанием каждой механики --- */
+/* --- Блоки с подробным описанием плагинов --- */
 
 .plugin-detail {
     display: grid;
@@ -945,12 +945,12 @@ img {
         "back back";
 }
 
-.plugin-detail-text {
+.plugin-description {
     grid-area: text;
     min-width: 0;
 }
 
-.plugin-number {
+.plugin-index {
     display: block;
     margin-bottom: 15px;
 
@@ -977,7 +977,7 @@ img {
 
 /* ИЗОБРАЖЕНИЯ */
 
-.plugin-detail-visual {
+.plugin-media {
     grid-area: visual;
 
     width: 100%;
@@ -988,7 +988,7 @@ img {
     background: rgba(0,0,0,.2);
 }
 
-.plugin-detail-visual img {
+.plugin-media img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -998,7 +998,7 @@ img {
 
 /* --- Командный блок внутри описания механики --- */
 
-.plugin-commands {
+.plugin-command-panel {
     display: grid;
     grid-template-columns: minmax(70px, 90px) minmax(0, 1fr);
     align-items: center;
@@ -1012,13 +1012,13 @@ img {
     background: rgba(8,15,22,.35);
 }
 
-.plugin-commands code {
+.plugin-command-panel code {
     color: #d5e5f2;
     font-size: 16px;
     font-weight: 600;
 }
 
-.plugin-commands span {
+.plugin-command-panel span {
     color: rgba(255,255,255,.65);
     font-size: 14px;
 }
@@ -1026,7 +1026,7 @@ img {
 
 /* --- Ссылка возврата к каталогу --- */
 
-.plugin-back {
+.plugin-catalog-link {
     grid-area: back;
     justify-self: start;
 
@@ -1037,21 +1037,73 @@ img {
     transition: color .3s ease;
 }
 
-.plugin-back:hover {
+.plugin-catalog-link:hover {
     color: #fff;
 }
 
+
+
+
+/* --- Статус временно отключённого плагина --- */
+
+.plugin-card-disabled {
+    cursor: pointer;
+}
+
+.plugin-card .plugin-card-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 190, 120, .42);
+    border-radius: 999px;
+    background: rgba(72, 35, 18, .82);
+    color: #ffd2a6;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.plugin-status-notice {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 174, 105, .3);
+    border-left: 3px solid rgba(255, 174, 105, .8);
+    border-radius: 12px;
+    background: rgba(80, 43, 20, .22);
+}
+
+.plugin-status-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #ffd0a3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.plugin-status-notice p {
+    margin: 0;
+    color: rgba(255, 235, 218, .78);
+    font-size: 14px;
+    line-height: 1.65;
+}
 
 /* АДАПТАЦИЯ */
 
 @media (max-width: 768px) {
 
-    .plugin-grid {
+    .plugins-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
     }
 
-    .plugin-tile {
+    .plugin-card {
         min-height: 180px;
     }
 
@@ -1074,17 +1126,17 @@ img {
 
 @media (max-width: 480px) {
 
-    .plugin-grid {
+    .plugins-grid {
         grid-template-columns: 1fr;
         gap: 12px;
         margin-bottom: 60px;
     }
 
-    .plugin-tile {
+    .plugin-card {
         min-height: 190px;
     }
 
-    .plugin-tile span {
+    .plugin-card span {
         font-size: 18px;
     }
 
@@ -1107,7 +1159,7 @@ img {
 .guide-item,
 .plugin-detail,
 .principle-content,
-.plugin-commands,
+.plugin-command-panel,
 .command-row {
     min-width: 0;
 }
@@ -1138,7 +1190,7 @@ img {
     }
 
     .command-row,
-    .plugin-commands {
+    .plugin-command-panel {
         grid-template-columns: minmax(0, 1fr);
         gap: 8px;
     }
@@ -1157,5 +1209,288 @@ img {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================================================
+   11. ПОШАГОВЫЙ ПОИСК СЕРВЕРА
+   Четыре карточки 2×2 и общий скриншот ниже.
+   ========================================================== */
+
+.server-search-container,
+.server-search-layout,
+.server-search-copy {
+    min-width: 0;
+}
+
+.server-search-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 42px;
+}
+
+.server-search-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+    counter-reset: search-step;
+}
+
+.server-search-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.server-search-number {
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.server-search-copy h3 {
+    margin: 0 0 9px;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.server-search-copy p {
+    margin: 0;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.server-search-copy code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.server-search-visual,
+.faq-visual {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.22);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
+}
+
+.server-search-visual {
+    margin: 0;
+}
+
+.server-search-image-link {
+    display: block;
+    cursor: zoom-in;
+    line-height: 0;
+}
+
+.server-search-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.server-search-visual figcaption {
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CSS-only увеличение изображения через :target, без JavaScript. */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 48px);
+    background: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.image-lightbox:target {
+    display: flex;
+}
+
+.image-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.image-lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    color: #fff;
+    font-size: 42px;
+    line-height: 1;
+}
+
+/* ==========================================================
+   12. FAQ — ВОПРОСЫ И КОРОТКИЕ ОТВЕТЫ
+   ========================================================== */
+
+.faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 42px;
+}
+
+.faq-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(20px, 2.5vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.faq-number {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 2px;
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.faq-content {
+    min-width: 0;
+}
+
+.faq-content h3 {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.35;
+}
+
+.faq-content p {
+    margin: 0 0 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.faq-content p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-content code {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.faq-content .guide-warning,
+.faq-content .guide-tip {
+    margin-top: 16px;
+}
+
+.faq-commands {
+    display: grid;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.faq-highlight {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.faq-highlight-label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+    .faq-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .server-search-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .server-search-layout {
+        gap: 18px;
+        margin-top: 28px;
+    }
+
+    .faq-list {
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .server-search-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .server-search-item {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .server-search-number {
+        font-size: 24px;
+    }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .server-search-item,
+    .faq-item {
+        transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .server-search-item:hover,
+    .faq-item:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.20);
     }
 }
