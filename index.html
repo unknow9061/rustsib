@@ -93,15 +93,16 @@
                             <div class="server-search-copy">
                                 <h3>Перейди во вкладку «Сообщество»</h3>
                                 <p>После открытия браузера серверов выбери вкладку «Сообщество». Именно в ней будем
-                                    искать SiberiaClassical+.</p>
+                                    искать <span class="project-name">SiberiaClassical+</span></p>
                             </div>
                         </li>
                         <li class="server-search-item">
                             <span class="server-search-number">03</span>
                             <div class="server-search-copy">
                                 <h3>Найди сервер через поиск</h3>
-                                <p>В строке поиска введи <code>Siberia</code>. Если сервер не появился, попробуй
-                                    сократить запрос до <code>Sib</code>.</p>
+                                <p>В строке поиска введи <span class="project-name">Siberia</span>. Если сервер не
+                                    появился, попробуй
+                                    сократить запрос до <span class="project-name">Sib</span></p>
                             </div>
                         </li>
                         <li class="server-search-item">
@@ -110,7 +111,7 @@
                                 <h3>Выбери Siberia Classical+</h3>
                                 <p>В результатах поиска найди <span class="project-name">Siberia Classical+</span>
                                     Обязательно добавь его в список
-                                    избранных и подключайся!.</p>
+                                    избранных и подключайся!</p>
                             </div>
                         </li>
                     </ol>
@@ -126,7 +127,6 @@
             </div>
 
             <a href="#menu" class="home-button">
-                <span class="home-arrow">↑</span>
                 <span>В меню</span>
             </a>
         </section>
@@ -184,7 +184,7 @@
                     <a href="#plugin-zombie-hordes" class="plugin-card plugin-card-disabled">
                         <img src="images/content/plugin_zombieHorde.png" alt="">
                         <span>Орды зомби</span>
-                        <span class="plugin-card-status">Временно отключено</span>
+                        <!-- <span class="plugin-card-status">Временно отключено</span> -->
                     </a>
 
                     <a href="#plugin-underground-rooms" class="plugin-card">
@@ -205,7 +205,7 @@
                         <span class="plugin-index">01</span>
                         <h3>Приветствие игроков</h3>
                         <p>
-                            При входе на сервер ты получишь приветственное сообщение в игровом чате, а также краткую
+                            При входе на сервер игрок получает приветственное сообщение в игровом чате, а также краткую
                             справку по всем доступным командам.
                             Открыть список команд повторно можно в любой момент:
                         </p>
@@ -224,8 +224,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
-                    </a>
+                        Назад </a>
 
                 </article>
 
@@ -238,7 +237,7 @@
 
                         <p>
                             Узнавай актуальное количество игроков,
-                            находящихся на сервере.
+                            находящихся на сервере. Порядок игроков отражает время их текущей сессии.
                         </p>
 
                         <div class="guide-tip">
@@ -257,8 +256,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
-                    </a>
+                        Назад </a>
 
                 </article>
 
@@ -270,8 +268,9 @@
                         <h3>Увеличенные стаки</h3>
 
                         <p>
-                            Изменённый размер стаков (максимальное количество предметов в одной ячейке) позволяет
-                            хранить больше ресурсов в ящиках и эффективнее использовать место в инвентаре.
+                            Максимальное количество предметов в одной ячейке увеличено относительно стандартных настроек
+                            классического (ванильного) Rust. Вы сможете складывать в одну стопку больше ресурсов,
+                            экономя место в инвентаре и ящиках.
 
                         </p>
                     </div>
@@ -281,8 +280,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
-                    </a>
+                        Назад </a>
 
                 </article>
 
@@ -292,7 +290,6 @@
                     <div class="plugin-description">
                         <span class="plugin-index">04</span>
                         <h3>Игровые наборы</h3>
-
                         <p>
                             Доступные игровые наборы позволяют
                             получать предусмотренные сервером
@@ -300,6 +297,13 @@
                         </p>
                         <div class="guide-tip">
                             <span class="tip-label">КАК ИСПОЛЬЗОВАТЬ</span>
+                            <p>Чтобы вывести список доступных наборов, открой чат и введи команду:</p>
+                            </p>
+                            <div class="plugin-command-panel">
+                                <code>/kit list</code>
+                            </div>
+                        </div>
+                        <div class="guide-tip">
                             <p>Чтобы забрать доступный набор, введи команду и его название. Например, разовый набор на
                                 весь вайп:
                             </p>
@@ -314,7 +318,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
+                        Назад
                     </a>
 
                 </article>
@@ -327,9 +331,9 @@
                         <h3>Расширенное хранение</h3>
 
                         <p>
-                            Возможность размещать ящики друг на друге,
-                            экономя пространство внутри базы
-                            и делая хранение предметов удобнее.
+                            В отличие от стандартного (ванильного) Rust, здесь снято ограничение на установку ящиков
+                            друг на друга. Вы можете свободно ставить их в несколько ярусов даже без полок, экономя
+                            пространство внутри базы и делая хранение ресурсов удобнее.
                         </p>
                     </div>
 
@@ -338,7 +342,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
+                        Назад
                     </a>
 
                 </article>
@@ -351,7 +355,7 @@
                         <h3>Защита от оффлайн-рейдов</h3>
 
                         <p>
-                            Позволяет защитить базу, пока тебя нет в игре. Пополняй баланс защиты в шкафу с помощью
+                            Позволяет защитить базу, пока вас нет в игре. Пополняй баланс защиты в шкафу с помощью
                             скрапа, чтобы снизить урон по постройкам. Стоимость содержания защиты зависит от размеров
                             твоей базы.
                         </p>
@@ -359,7 +363,7 @@
                         <div class="guide-tip">
                             <span class="tip-label">КАК ИСПОЛЬЗОВАТЬ</span>
                             <p>Открой меню шкафа с инструментами и пополни баланс защиты скрапом. Защита активируется
-                                автоматически через 2 минуты после твоего выхода из игры.
+                                автоматически через 5 минут после твоего выхода из игры.
                             </p>
                         </div>
 
@@ -370,7 +374,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
+                        Назад
                     </a>
 
                 </article>
@@ -393,11 +397,11 @@
                                 — лишний шум привлечёт орду к твоей позиции.</p>
                         </div>
 
-                        <div class="plugin-status-notice" role="status">
+                        <!-- <div class="plugin-status-notice" role="status">
                             <span class="plugin-status-label">Временно отключено</span>
                             <p>Орды зомби временно отключены на доработку. Мы уже работаем над их возвращением в игру..
                             </p>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="plugin-media">
@@ -406,7 +410,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
+                        Назад
                     </a>
 
                 </article>
@@ -437,7 +441,7 @@
                     </div>
 
                     <a href="#plugins" class="plugin-catalog-link">
-                        Все плагины
+                        Назад
                     </a>
 
                 </article>
@@ -445,7 +449,6 @@
             </div>
 
             <a href="#menu" class="home-button">
-                <span class="home-arrow">↑</span>
                 <span>В меню</span>
             </a>
 
@@ -464,115 +467,139 @@
 
                 <div class="faq-list">
                     <article class="faq-item">
-                        <span class="faq-number">01</span>
+                        <span class="faq-number">00</span>
                         <div class="faq-content">
-                            <h3>Когда происходит вайп и сбрасываются ли чертежи?</h3>
-                            <p>Глобальный вайп проходит в первый четверг каждого месяца — в этот день полностью
-                                очищается карта и сбрасываются все изученные чертежи.</p>
+                            <h3>Есть ли на сервере платные привилегии или донат-магазин?</h3>
+                            <p>Нет. Проект полностью бесплатный, а все игроки находятся в абсолютно равных условиях — у
+                                нас нет VIP-статусов, китов за деньги или других игровых преимуществ.</p>
                             <div class="faq-highlight">
-                                <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
-                                <p>В планах перейти на формат вайпов раз в две недели — каждый такой цикл будет
-                                    завершаться глобальным вайпом.</p>
+                                <span class="faq-highlight-label">ПОДДЕРЖКА ПРОЕКТА</span>
+                                <p>Это некоммерческий хобби-проект. Если вам нравится у нас играть, вы можете
+                                    отблагодарить администрацию за развитие сервера и помочь с оплатой хостинга
+                                    добровольным безвозмездным подарком — это не даёт игровых бонусов.</p>
+                                <iframe
+                                    src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1MG7H0V1GMM.261230&"
+                                    width="330" height="50" frameborder="0" allowtransparency="true"
+                                    scrolling="no"></iframe>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <div class="faq-list">
+                        <article class="faq-item">
+                            <span class="faq-number">01</span>
+                            <div class="faq-content">
+                                <h3>Когда происходит вайп и сбрасываются ли чертежи?</h3>
+                                <p>Глобальный вайп проходит в первый четверг каждого месяца — в этот день полностью
+                                    очищается карта и сбрасываются все изученные чертежи.</p>
+                                <div class="faq-highlight">
+                                    <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
+                                    <p>В планах перейти на формат вайпов раз в две недели — каждый такой цикл будет
+                                        завершаться глобальным вайпом.</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-item">
+                            <span class="faq-number">02</span>
+                            <div class="faq-content">
+                                <h3>Какой максимальный размер команды? Разрешены ли альянсы?</h3>
+                                <p>Ограничений на размер команды и создание альянсов нет — всё работает так же, как в
+                                    оригинальном Rust.</p>
+                                <div class="faq-highlight">
+                                    <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
+                                    <p>В будущем мы не планируем вводить лимиты или менять эти правила.</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="faq-item">
+                            <span class="faq-number">04</span>
+                            <div class="faq-content">
+                                <h3>Почему на монументах так сложно лутаться?</h3>
+                                <p>На некоторых монументах (РТ) встречаются враждебные NPC и зомби. Для
+                                    неподготовленного
+                                    игрока такая вылазка может закончиться смертью и потерей лута.</p>
+                                <div class="faq-highlight"><span class="faq-highlight-label">РЕКОМЕНДАЦИЯ</span>
+                                    <p>Используй команду <code>/kit</code>, чтобы забрать доступный набор — полученное
+                                        снаряжение поможет выжить и отбиться от зомби на РТ.</p>
+                                </div>
+                            </div>
+                    </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <span class="faq-number">05</span>
+                        <div class="faq-content">
+                            <h3>Как защитить базу перед выходом из игры?</h3>
+                            <p>На сервере работает защита от оффлайн-рейдов. Просто пополни баланс защиты скрапом в меню
+                                шкафа с инструментами — она активируется автоматически после твоего выхода.</p>
+                            <div class="guide-tip">
+                                <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
+                                <p>Подробнее об условиях и таймере активации можно узнать в разделе: «Плагины — Защита
+                                    построек».</p>
                             </div>
                         </div>
                     </article>
 
                     <article class="faq-item">
-                        <span class="faq-number">02</span>
+                        <span class="faq-number">06</span>
                         <div class="faq-content">
-                            <h3>Какой максимальный размер команды? Разрешены ли альянсы?</h3>
-                            <p>Ограничений на размер команды и создание альянсов нет — всё работает так же, как в
-                                оригинальном Rust.</p>
-                            <div class="faq-highlight">
-                                <span class="faq-highlight-label">ДОПОЛНИТЕЛЬНО</span>
-                                <p>В будущем мы не планируем вводить лимиты или менять эти правила.</p>
+                            <h3>Как подключиться к серверу?</h3>
+                            <p>Открой Rust, перейди в список серверов, выбери вкладку «Сообщество» и в строке поиска
+                                справа
+                                найди проект по
+                                названию: SiberiaClassical+</p>
+                            <div class="guide-tip">
+                                <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
+                                <p>Подробную инструкцию по подключению можно посмотреть в разделе: «Начни играть».</p>
                             </div>
                         </div>
                     </article>
 
                     <article class="faq-item">
-                        <span class="faq-number">04</span>
+                        <span class="faq-number">03</span>
                         <div class="faq-content">
-                            <h3>Почему на монументах так сложно лутаться?</h3>
-                            <p>На некоторых монументах (РТ) встречаются враждебные NPC и зомби. Для неподготовленного
-                                игрока такая вылазка может закончиться смертью и потерей лута.</p>
-                            <div class="faq-highlight"><span class="faq-highlight-label">РЕКОМЕНДАЦИЯ</span>
-                                <p>Используй команду <code>/kit</code>, чтобы забрать доступный набор — полученное
-                                    снаряжение поможет выжить и отбиться от зомби на РТ.</p>
+                            <h3>Чем сервер отличается от классического Rust?</h3>
+                            <p>В основе лежит привычный ванильный геймплей, дополненный полезными механиками для более
+                                комфортной игры и защиты прогресса. Вот основные из них:</p>
+                            <div class="faq-commands">
+                                <div class="faq-highlight"><span class="faq-highlight-label">УВЕЛИЧЕННЫЕ СТАКИ</span>
+                                    <p>Расширенный размер стаков в инвентаре и ящиках — можно хранить больше ресурсов в
+                                        одном слоте и экономить место на базе..
+                                    </p>
+                                </div>
+                                <div class="faq-highlight"><span class="faq-highlight-label">ЗАЩИТА ОТ
+                                        ОФФЛАЙН-РЕЙДОВ</span>
+                                    <p>Система защиты построек за скрап через шкаф, которая включается после твоего
+                                        выхода из игры. Поможет сохранить базу как новичкам, так и опытным игрокам.</p>
+                                </div>
+                                <div class="faq-highlight"><span class="faq-highlight-label">ИГРОВЫЕ НАБОРЫ
+                                        (КИТЫ)</span>
+                                    <p>Стартовые и регулярные наборы, которые помогут быстрее освоиться после вайпа,
+                                        отбиться от зомби и скрасить выживание.</p>
+                                </div>
+                                <div class="faq-highlight"><span class="faq-highlight-label">ПОДЗЕМНЫЕ БУНКЕРЫ</span>
+                                    Возможность построить скрытый подвал прямо под своей базой за скрап — дополнительное
+                                    место для лута, печей и крафта.</p>
+                                </div>
+                                <div class="faq-highlight"><span class="faq-highlight-label">ПОЛЕЗНЫЕ КОМАНДЫ</span>
+                                    <p>С помощью команды <code>/info</code> в чате можно в любой момент открыть список
+                                        всех доступных команд.</p>
+                                </div>
+                                <div class="faq-highlight"><span class="faq-highlight-label">ОБРАТНАЯ СВЯЗЬ</span>
+                                    <p>Сообщить о баге, проблеме или нарушителе можно прямо из игры командой
+                                        <code>/report твое_обращение</code> или через нашу группу ВКонтакте.
+                                    </p>
+                                </div>
                             </div>
                         </div>
+                    </article>
+
+
+
                 </div>
-                </article>
-
-                <article class="faq-item">
-                    <span class="faq-number">05</span>
-                    <div class="faq-content">
-                        <h3>Как защитить базу перед выходом из игры?</h3>
-                        <p>На сервере работает защита от оффлайн-рейдов. Просто пополни баланс защиты скрапом в меню
-                            шкафа с инструментами — она активируется автоматически после твоего выхода.</p>
-                        <div class="guide-tip">
-                            <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
-                            <p>Подробнее об условиях и таймере активации можно узнать в разделе: «Плагины — Защита
-                                построек».</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <span class="faq-number">06</span>
-                    <div class="faq-content">
-                        <h3>Как подключиться к серверу?</h3>
-                        <p>Открой Rust, перейди в список серверов, выбери вкладку «Сообщество» и в строке поиска справа найди проект по
-                            названию: SiberiaClassical+</p>
-                        <div class="guide-tip">
-                            <span class="tip-label">ДОПОЛНИТЕЛЬНО</span>
-                            <p>Подробную инструкцию по подключению можно посмотреть в разделе: «Начни играть».</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <span class="faq-number">03</span>
-                    <div class="faq-content">
-                        <h3>Чем сервер отличается от классического Rust?</h3>
-                        <p>В основе лежит привычный ванильный геймплей, дополненный полезными механиками для более
-                            комфортной игры и защиты прогресса. Вот основные из них:</p>
-                        <div class="faq-commands">
-                            <div class="faq-highlight"><span class="faq-highlight-label">УВЕЛИЧЕННЫЕ СТАКИ</span>
-                                <p>Расширенный размер стаков в инвентаре и ящиках — можно хранить больше ресурсов в
-                                    одном слоте и экономить место на базе..
-                                </p>
-                            </div>
-                            <div class="faq-highlight"><span class="faq-highlight-label">ЗАЩИТА ОТ
-                                    ОФФЛАЙН-РЕЙДОВ</span>
-                                <p>Система защиты построек за скрап через шкаф, которая включается после твоего
-                                    выхода из игры. Поможет сохранить базу как новичкам, так и опытным игрокам.</p>
-                            </div>
-                            <div class="faq-highlight"><span class="faq-highlight-label">ИГРОВЫЕ НАБОРЫ
-                                    (КИТЫ)</span>
-                                <p>Стартовые и регулярные наборы, которые помогут быстрее освоиться после вайпа,
-                                    отбиться от зомби и скрасить выживание.</p>
-                            </div>
-                            <div class="faq-highlight"><span class="faq-highlight-label">ПОДЗЕМНЫЕ БУНКЕРЫ</span>
-                                Возможность построить скрытый подвал прямо под своей базой за скрап — дополнительное
-                                место для лута, печей и крафта.</p>
-                            </div>
-                            <div class="faq-highlight"><span class="faq-highlight-label">ПОЛЕЗНЫЕ КОМАНДЫ</span>
-                                <p>С помощью команды <code>/info</code> в чате можно в любой момент открыть список
-                                    всех доступных команд.</p>
-                            </div>
-                            <div class="faq-highlight"><span class="faq-highlight-label">ОБРАТНАЯ СВЯЗЬ</span>
-                                <p>Сообщить о баге, проблеме или нарушителе можно прямо из игры командой
-                                    <code>/report текст</code> или через нашу группу ВКонтакте.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-
-
-            </div>
             </div>
             <a href="#menu" class="home-button"><span>В меню</span></a>
         </section>
@@ -647,27 +674,52 @@
                     <article class="principle"><span class="principle-number">01</span>
                         <div class="principle-content">
                             <h3>Игровой чат</h3>
-                            <p>Чтобы отправить сообщение администрации, используй команду:</p>
-                            <p><code>/report текст сообщения админу</code></p>
-                            <p>Например: <code>/report Не работает команда /kit</code></p>
+                            <p>Чтобы отправить сообщение администрации, используй команду, например:</p>
+                            <p><code>/report Здравствуйте, у меня проблема [кратко опишите суть проблемы]</code></p>
                         </div>
                     </article>
-                    <article class="principle"><span class="principle-number">02</span>
-                        <div class="principle-content">
-                            <h3>ВКонтакте</h3>
-                            <p>Новости проекта и связь с сообществом:</p>
-                            <p><a href="https://vk.ru/rustsibru" target="_blank"
-                                    rel="noopener noreferrer">vk.ru/rustsibru</a></p>
-                        </div>
-                    </article>
-                    <article class="principle"><span class="principle-number">03</span>
+
+                    <article class="principle">
+                        <span class="principle-number">02</span>
                         <div class="principle-content">
                             <h3>Поддержка проекта</h3>
-                            <p>Проект бесплатный, пожертвования добровольны и не дают игровых преимуществ. Поддержка
-                                помогает развитию проекта и оплате работы сервера.</p>
-                            <p>Реквизиты: <code>00000000000000000000</code></p>
+                            <p>Сервер полностью бесплатный. Любые переводы — это добровольные безвозмездные
+                                пожертвования (подарки), которые не дают игровых преимуществ или бонусов.</p>
+
+                            <div class="guide-tip">
+                                <span class="tip-label">КАК ПОМОЧЬ ПРОЕКТУ</span>
+                                <p>Если вам комфортно играть у нас, вы можете поблагодарить администрацию за работу над
+                                    сервером и помочь с оплатой хостинга. Сделать это можно через форму ЮMoney ниже —
+                                    перевод работает с любых карт РФ
+                                </p>
+                            </div>
+                            <iframe src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1MG7H0V1GMM.261230&"
+                                width="330" height="50" frameborder="0" allowtransparency="true"
+                                scrolling="no"></iframe>
                         </div>
                     </article>
+
+                    <article class="principle"><span class="principle-number">03</span>
+                        <div class="principle-content">
+                            <h3>ВКонтакте</h3>
+                            <p>Новости проекта и связь с сообществом:
+                            <p></p>
+                            <div class="plugin-status-notice" role="status">
+                                <span class="plugin-status-label">В планах</span>
+                                <p>Сейчас мы определяемся с основной площадкой для общения игроков — выбираем между
+                                    группой ВКонтакте и сервером в Discord. Ссылка появится здесь сразу после запуска.
+                                </p>
+                            </div>
+
+                            <!-- <a href="https://vk.ru/" target="_blank" rel="noopener noreferrer" class="vk-button">Перейти
+                                в группу ВКонтакте</a></p> -->
+                        </div>
+
+
+
+
+                    </article>
+
                 </div>
             </div>
             <a href="#menu" class="home-button"><span>В меню</span></a>
@@ -769,7 +821,6 @@
             </div>
 
             <a href="#menu" class="home-button">
-                <span class="home-arrow">↑</span>
                 <span>В меню</span>
             </a>
 

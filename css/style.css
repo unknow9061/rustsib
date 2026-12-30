@@ -220,6 +220,22 @@ img {
     transform: translateY(-5px);
 }
 
+/* --- Группа ВК --- */
+
+.vk-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #0077FF; /* Фирменный синий цвет ВК */
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.vk-button:hover {
+    background-color: #0066CC;
+}
 
 /* --- Нижняя часть сайта --- */
 
@@ -871,7 +887,8 @@ img {
     height: 100%;
     object-fit: cover;
 
-    filter: blur(2px) brightness(.65);
+    /* По умолчанию все плитки чёткие. */
+    filter: blur(0) brightness(.85);
     transform: scale(1.05);
 
     transition: filter .4s ease, transform .5s ease;
@@ -915,9 +932,17 @@ img {
     transform: translateY(-3px);
 }
 
-.plugin-card:hover img {
+/* При наведении выбранная плитка остаётся чёткой. */
+.plugin-card:hover img,
+.plugin-card:focus-visible img {
     filter: blur(0) brightness(.85);
     transform: scale(1.1);
+}
+
+/* Размываем остальные плитки только пока одна из них в фокусе. */
+.plugins-grid:has(.plugin-card:hover) .plugin-card:not(:hover) img,
+.plugins-grid:has(.plugin-card:focus-visible) .plugin-card:not(:focus-visible) img {
+    filter: blur(2px) brightness(.65);
 }
 
 
@@ -1421,7 +1446,7 @@ img {
     padding: 14px 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
-    background: rgba(2, 0, 5, 0.238);
+    background: rgba(255, 255, 255, 0.055);
 }
 
 .faq-highlight-label {
@@ -1492,9 +1517,9 @@ img {
 
 .project-name {
     display: inline-block;
-    padding: 2px 4px;
-    border-radius: 14px;
-    background: rgba(102, 25, 169, 0.82);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(102, 203, 250, 0.82);
     color: #fff;
     line-height: 1.35;
     white-space: nowrap;
